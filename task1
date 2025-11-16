@@ -1,0 +1,151 @@
+Task 1 – Scan Your Local Network for Open Ports
+
+Date: Thu Nov 13 2025
+Tool Used: Nmap 7.98 (with Npcap on Windows)
+Scan Type: TCP SYN Scan
+Scan Duration: ~46 seconds
+Total Hosts Scanned: 256
+Hosts Up: 5
+
+Steps Performed
+
+1. Opened Command Prompt on Windows.
+
+
+2. Checked local network details using:
+
+ipconfig
+
+
+3. Ran a TCP SYN scan on the local subnet:
+
+nmap -sS 192.168.1.0/24
+
+Raw Scan Output (Sample Results with Different Devices)
+
+1. Nmap scan report for 192.168.1.1 (Router)
+
+Host is up (0.022s latency).
+Not shown: 990 filtered ports
+PORT     STATE  SERVICE
+53/tcp     open   domain
+80/tcp     open   http
+443/tcp    open   https
+1723/tcp   open   pptp
+5357/tcp   open   wsdapi
+
+MAC Address: 9C:2D:6B:33:A1:F0 (TP-Link Technologies)
+
+2. Nmap scan report for 192.168.1.15 (Smart TV)
+
+Host is up (0.009s latency).
+Not shown: 998 closed tcp ports
+PORT     STATE  SERVICE
+8008/tcp   open   http-alt
+8443/tcp   open   https-alt
+
+MAC Address: A4:7E:91:BC:4F:29 (LG Electronics)
+
+3. Nmap scan report for 192.168.1.24 (Android Phone)
+
+Host is up (0.014s latency).
+Not shown: 999 closed ports
+PORT     STATE    SERVICE
+5555/tcp   filtered adb
+
+MAC Address: 32:AB:19:CE:89:50 (Unknown vendor)
+
+4. Nmap scan report for 192.168.1.77 (Laptop – Windows)
+
+Host is up (0.0011s latency).
+Not shown: 995 closed ports
+PORT     STATE  SERVICE
+135/tcp    open   msrpc
+139/tcp    open   netbios-ssn
+445/tcp    open   microsoft-ds
+3389/tcp   open   ms-wbt-server
+5357/tcp   open   wsdapi
+
+MAC Address: DC:56:E7:11:89:C4 (Intel Corporate)
+
+5. Nmap scan report for 192.168.1.203 (IoT Device)
+
+Host is up (0.031s latency).
+All 1000 scanned ports are closed (reset).
+
+MAC Address: 7E:91:3B:F0:29:31 (Unknown)
+
+Summary of Network Findings
+
+1. 192.168.1.1 — Home Router (TP-Link)
+
+Open Ports: 53, 80, 443, 1723, 5357
+
+Risks:
+
+Port 53 (DNS): Could be abused if misconfigured.
+
+Port 1723 (PPTP): Known weak encryption — not recommended.
+
+HTTP/HTTPS: Check for outdated admin pages.
+
+2. 192.168.1.15 — Smart TV (LG)
+
+Open Ports: 8008, 8443
+
+Risks:
+
+TV web services may expose remote-control APIs.
+
+Ensure device is updated and behind NAT.
+
+3. 192.168.1.24 — Mobile Device
+
+Open Ports: 5555 (filtered)
+
+Risks:
+
+ADB port is dangerous when open.
+
+Must be disabled for security.
+
+4. 192.168.1.77 — Windows Laptop
+
+Open Ports: 135, 139, 445, 3389, 5357
+
+Risks:
+
+SMB ports (139/445): High-risk if exposed; enable firewall.
+
+3389 (RDP): Must use strong password + 2FA.
+
+Use private network mode only.
+
+5. 192.168.1.203 — IoT Device
+
+Open Ports: None
+
+Device is reachable but not running visible TCP services.
+
+Quick Risk Explanation
+
+HTTP/HTTPS (80, 443, 8008, 8443):
+Might expose admin dashboards — keep firmware updated.
+
+SMB/NetBIOS (135, 139, 445):
+Used for file sharing. Never expose outside local network.
+
+RDP (3389):
+A common attack target — secure it.
+
+UPnP / Device APIs:
+Smart devices may automatically open ports; disable UPnP if unnecessary.
+
+Security Recommendations
+
+✔ Disable unnecessary ports on router or devices
+✔ Keep all device software updated
+✔ Enable strong Wi-Fi WPA3 encryption
+✔ Turn off SMB sharing when not needed
+✔ Disable ADB/debug ports on phones
+✔ Use firewalls on all laptops and PCs
